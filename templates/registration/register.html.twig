@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="description" content="adminHMD authentication page">
+		<title>Register | adminSupport</title>
+
+		<link rel="stylesheet" href="../assets/css/bootstrap.min.css">
+		<link rel="stylesheet" href="../assets/vendors/bootstrap-icons/bootstrap-icons.css">
+		<link rel="stylesheet" href="../assets/css/style.css">
+	</head>
+
+	<body class="auth-body">
+		<button class="icon-button theme-toggle auth-theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme" title="Switch color theme">
+			<i class="bi bi-moon-stars" data-theme-icon aria-hidden="true"></i>
+		</button>
+		<main class="auth-page">
+			<section class="auth-card">
+				<a class="auth-brand" href="index.html">
+					<span class="brand-icon">
+						<i class="bi bi-grid-1x2-fill" aria-hidden="true"></i>
+					</span>
+					<span>
+						<strong>adminSupport</strong>
+						<small>Create your adminSupport account.</small>
+					</span>
+				</a>
+				<div class="auth-visual"><img src="../assets/images/png/dasher-ui-bootstrap-5.jpg" alt="adminHMD dashboard interface"></div>
+
+
+				{{ form_errors(registrationForm) }}
+
+				{{ form_start(registrationForm, {'attr': {'novalidate': 'novalidate', 'class': 'needs-validation'}}) }}
+				<div class="mb-4">
+					<p class="eyebrow mb-1">Secure Access</p>
+					<h1 class="h3 mb-1">Register</h1>
+					<p class="text-muted mb-0">Create your adminSupport account.</p>
+				</div>
+				<div class="mb-3">{{ form_row(registrationForm.email, {
+                    'attr': {
+                        class: 'form-control'
+                    }
+                }
+                ) }}</div>
+				<div class="mb-3">{{ form_row(registrationForm.plainPassword, {
+                    label: 'Password',
+                    attr: {
+                        'class': 'form-control'
+                    }
+                }) }}</div>
+				<div class="form-check mb-4">
+					{{ form_row(registrationForm.agreeTerms,{
+                        attr: {
+                            'class': 'form-check-input'
+                        }
+                    }) }}
+				</div>
+
+				<button class="btn btn-primary w-100" type="submit">
+					<i class="bi bi-person-plus" aria-hidden="true"></i>
+					Create Account</button>
+
+				{{ form_end(registrationForm) }}
+
+				<div class="auth-footer">Already have an account?
+					<a href="login.html">Sign in</a>
+				</div>
+			</section>
+		</main>
+
+		<script src="../assets/js/bootstrap.bundle.min.js"></script>
+		<script src="../assets/js/main.js"></script>
+	</body>
+</html>
