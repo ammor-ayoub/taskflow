@@ -1,0 +1,3 @@
+bonjour: 'hello'
+bonjourWithName: 'hello %name%'
+bienvenu: "welcome"

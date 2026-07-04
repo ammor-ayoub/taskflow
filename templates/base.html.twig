@@ -48,24 +48,27 @@
 				</div>
 
 				<nav class="sidebar-nav">
+					{% if is_granted('ROLE_ADMIN') %}
 					<a class="nav-link" href="{{ path('app_dashboard') }}">
 						<span class="nav-icon">
 							<i class="bi bi-speedometer2" aria-hidden="true"></i>
 						</span>
 						<span class="nav-text">Dashboard</span>
 					</a>
-					<a class="nav-link" href="{{ path('app_soon',{page:'Users'}) }}">
+					<a class="nav-link" href="{{ path('app_user_index') }}">
 						<span class="nav-icon">
 							<i class="bi bi-people" aria-hidden="true"></i>
 						</span>
 						<span class="nav-text">Users</span>
 					</a>
+					{% endif %}
 					<a class="nav-link" href="{{ path('app_soon',{page:'Tickets'}) }}">
 						<span class="nav-icon">
 							<i class="bi bi-people" aria-hidden="true"></i>
 						</span>
 						<span class="nav-text">Tickets</span>
 					</a>
+					{% if is_granted('ROLE_ADMIN') %}
 					<a class="nav-link" href="{{ path('app_setting') }}">
 						<span class="nav-icon">
 							<i class="bi bi-gear" aria-hidden="true"></i>
@@ -78,6 +81,7 @@
 						</span>
 						<span class="nav-text">Blank Page</span>
 					</a>
+					{% endif %}
 				</nav>
 
 				<div class="sidebar-footer">

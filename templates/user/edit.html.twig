@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User
+{% endblock %}
+
+{% block body %}
+	<main class="dashboard-content">
+		<div class="container-fluid px-3 px-lg-4 py-4">
+			<div class="page-heading">
+				<div class="page-heading-copy">
+					<span class="page-icon">
+						<i class="bi bi-person-plus" aria-hidden="true"></i>
+					</span>
+					<div>
+						<p class="eyebrow mb-1">Management</p>
+						<h1 class="h3 mb-1">User</h1>
+						<p class="text-muted mb-0">User account with role and team assignments.</p>
+					</div>
+				</div>
+				<div class="heading-actions">
+					<a class="btn btn-outline-secondary btn-sm" href="{{ path('app_user_index') }}">
+						<i class="bi bi-arrow-left" aria-hidden="true"></i>
+						Back to Users</a>
+				</div>
+			</div>
+
+			<section class="row g-3">
+				<div class="col-12 col-xl-4">
+					<div class="panel h-100 text-center profile-card">
+						<div class="profile-cover"><img src="{{ asset('assets/images/png/dasher-ui-bootstrap-5.jpg') }}" alt="adminHMD dashboard preview"></div>
+						<img class="avatar-img avatar-xl profile-photo" src="{{ asset('assets/images/avatar/avatar.jpg') }}" alt="Admin ADMIN">
+						<h2 class="h5 mt-3 mb-1">{{ form.vars.value.username }}</h2>
+						<p class="text-muted mb-3">Administrator</p>
+						<div class="d-flex justify-content-center gap-2">
+							<span class="badge text-bg-primary">Admin</span>
+							<span class="badge text-bg-success">Verified</span>
+						</div>
+						<div class="info-list mt-4 text-start">
+							<div>
+								<span>Username</span>
+								<strong>{{ form.vars.value.username }}</strong>
+							</div>
+							<div>
+								<span>Email</span>
+								<strong>{{ form.vars.value.email }}</strong>
+							</div>
+							<div>
+								<span>Roles</span>
+								<strong>{{ form.vars.value.roles|join(', ') }}</strong>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-12 col-xl-8">
+					{{ form_start(form,{attr : {class: 'panel needs-validation','novalidate':'novalidate'}}) }}
+					<div class="panel-header">
+						<div>
+							<h2 class="h5 mb-1 section-title">
+								<i class="bi bi-person-plus" aria-hidden="true"></i>
+								<span>User Information</span>
+							</h2>
+							<p class="text-muted mb-0">Edit a user account.</p>
+						</div>
+					</div>
+					<div class="row g-3">
+						<div class="col-md-6">
+							{{ form_row(form.username,{'attr': {'class':'form-control'},'attr_label': {'class':'form-control','for':'email'}}) }}
+						</div>
+						<div class="col-md-6">
+							{{ form_row(form.email,{'attr': {'class':'form-control'},'attr_label': {'class':'form-control','for':'email'}}) }}
+						</div>
+						<div class="col-md-6">
+							{{ form_row(form.roles,{'attr': {'class':'form-control'},'attr_label': {'class':'form-select','for':'roles'}}) }}
+						</div>
+					</div>
+					<div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+						<a class="btn btn-outline-secondary" href="users.html">Cancel</a>
+						<button class="btn btn-primary" type="submit">
+							<i class="bi bi-person-check" aria-hidden="true"></i>
+							{{ button_label|default('Edit User') }}</button>
+					</div>
+					{{ form_end(form) }}
+				</div>
+
+			</section>
+		</div>
+	</main>
+{% endblock %}
