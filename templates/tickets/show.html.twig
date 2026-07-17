@@ -1,0 +1,72 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tickets
+{% endblock %}
+
+{% block body %}
+	<div class="container-fluid px-3 px-lg-4 py-4">
+		<div class="page-heading">
+			<div class="page-heading-copy">
+				<span class="page-icon">
+					<i class="bi bi-robot" aria-hidden="true"></i>
+				</span>
+				<div>
+					<p class="eyebrow mb-1">Tickets Management</p>
+					<h1 class="h3 mb-1">Details Ticket</h1>
+				</div>
+			</div>
+			<div class="heading-actions">
+				<a class="btn btn-outline-secondary btn-sm" href="{{ path('app_tickets_index') }}">
+					<i class="bi bi-arrow-left" aria-hidden="true"></i>
+					Back</a>
+			</div>
+		</div>
+
+		<section class="row g-3">
+			<div class="col-12 col-xl-8">
+				<form class="panel needs-validation" novalidate>
+					<div class="panel-header">
+						<div>
+							<h2 class="h5 mb-1 section-title">
+								<i class="bi bi-robot" aria-hidden="true"></i>
+								<span>{{ ticket.subject }}</span>
+							</h2>
+							<p class="text-muted mb-0">{{ ticket.description }}.</p>
+						</div>
+					</div>
+					<div class="row g-3">
+						<div class="col-12">
+							<label class="form-label" for="description">Commentaire</label>
+							<textarea class="form-control" id="description" rows="3" placeholder="Detail commentaire" required></textarea>
+							<div class="invalid-feedback">Commentaire is required.</div>
+						</div>
+					</div>
+					<div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+						<a class="btn btn-outline-secondary" href="#">Cancel</a>
+						<button class="btn btn-primary" type="submit">
+							<i class="bi bi-check-circle" aria-hidden="true"></i>
+							Commentaire</button>
+					</div>
+				</form>
+			</div>
+			<div class="col-12 col-xl-4">
+				<div class="panel h-100">
+					<h2 class="h5 mb-3 section-title">
+						<i class="bi bi-checklist" aria-hidden="true"></i>
+						<span>Information Ticket</span>
+					</h2>
+					<div class="activity-list">
+
+						<div class="activity-item">
+							<span class="activity-dot bg-success"></span>
+							<div>
+								<p class="mb-1 fw-semibold">CreatedAt</p>
+								<p class="text-muted small mb-0">{{ ticket.createdAt ? ticket.createdAt|date('Y-m-d H:i:s') : '' }}</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+{% endblock %}

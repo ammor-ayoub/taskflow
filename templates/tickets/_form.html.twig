@@ -1,0 +1,64 @@
+	<div class="container-fluid px-3 px-lg-4 py-4">
+		<div class="page-heading">
+			<div class="page-heading-copy">
+				<span class="page-icon">
+					<i class="bi bi-robot" aria-hidden="true"></i>
+				</span>
+				<div>
+					<p class="eyebrow mb-1">Tickets Management</p>
+					<h1 class="h3 mb-1">{{ title_page|default('Create Tickets') }}</h1>
+					<p class="text-muted mb-0">{{ title_page|default('Create Tickets') }}</p>
+				</div>
+			</div>
+			<div class="heading-actions">
+				<a class="btn btn-outline-secondary btn-sm" href="{{ path('app_tickets_index') }}">
+					<i class="bi bi-arrow-left" aria-hidden="true"></i>
+					Back</a>
+			</div>
+		</div>
+
+		<section class="row g-3">
+			<div class="col-12 col-xl-8">
+				{{ form_start(form,{attr : {class: 'panel needs-validation','novalidate':'novalidate'}}) }}
+				<div class="panel-header">
+					<div>
+						<h2 class="h5 mb-1 section-title">
+							<i class="bi bi-robot" aria-hidden="true"></i>
+							<span>{{ title_page|default('Create Tickets') }}</span>
+						</h2>
+						<p class="text-muted mb-0">{{ title_page|default('Create Tickets') }}</p>
+					</div>
+				</div>
+				<div class="row g-3">
+					<div class="col-md-6">
+						{{ form_row(form.subject,{'attr': {'class':'form-control'},'attr_label': {'class':'form-control','for':'subject'}}) }}
+					</div>
+					<div class="col-md-6">
+                        {{ form_row(form.typeTicket,{'attr': {'class':'form-select'},'attr_label': {'class':'form-label','for':'typeTicket'}}) }}
+					</div>
+					<div class="col-md-6">
+						{{ form_row(form.assignedTo,{'attr': {'class':'form-select'},'attr_label': {'class':'form-label','for':'assignedTo'}}) }}
+					</div>
+					<div class="col-md-6">
+						{{ form_row(form.department,{'attr': {'class':'form-select'},'attr_label': {'class':'form-label','for':'department'}}) }}
+					</div>
+                    <div class="col-md-6">
+						{{ form_row(form.status,{'attr': {'class':'form-select'},'attr_label': {'class':'form-label','for':'status'}}) }}
+					</div>
+					<div class="col-md-6">
+						{{ form_row(form.priority,{'attr': {'class':'form-select'},'attr_label': {'class':'form-label','for':'priority'}}) }}
+					</div>
+					<div class="col-12">
+						{{ form_row(form.description,{'attr': {'class':'form-control'},'attr_label': {'class':'form-label','for':'description'}}) }}
+					</div>
+				</div>
+				<div class="d-flex flex-wrap justify-content-end gap-2 mt-4">
+					<a class="btn btn-outline-secondary" href="#">Cancel</a>
+					<button class="btn btn-primary" type="submit">
+						<i class="bi bi-check-circle" aria-hidden="true"></i>
+						{{ button_label|default('Create') }}</button>
+				</div>
+				{{ form_end(form) }}
+			</div>
+		</section>
+	</div>

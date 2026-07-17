@@ -1,0 +1,28 @@
+<div class="col-12 col-xl-6">
+	<div class="panel h-100">
+		<h2 class="h5 mb-3 section-title">
+			<i class="bi bi-checklist" aria-hidden="true"></i>
+			<span>List Priorities</span>
+		</h2>
+		<div class="activity-list">
+			{% for priority in priorities %}
+				<div class="activity-item">
+					<span class="activity-dot bg-success"></span>
+					<div>
+						<p class="mb-1 fw-semibold">{{ priority.name }}</p>
+						<p class="text-muted small mb-0">Clearly specify agent objectives and use cases.</p>
+						<a href="{{ path('app_priorities_edit', {'id': priority.id}) }}">edit</a>
+					</div>
+				</div>
+			{% else %}
+				<div class="activity-item">
+					<span class="activity-dot bg-secondary"></span>
+					<div>
+						<p class="mb-1 fw-semibold">Test & Deploy</p>
+						<p class="text-muted small mb-0">Validate behavior before production activation.</p>
+					</div>
+				</div>
+			{% endfor %}
+		</div>
+	</div>
+</div>

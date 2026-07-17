@@ -48,39 +48,56 @@
 				</div>
 
 				<nav class="sidebar-nav">
-					{% if is_granted('ROLE_ADMIN') %}
-					<a class="nav-link" href="{{ path('app_dashboard') }}">
-						<span class="nav-icon">
-							<i class="bi bi-speedometer2" aria-hidden="true"></i>
-						</span>
-						<span class="nav-text">Dashboard</span>
-					</a>
-					<a class="nav-link" href="{{ path('app_user_index') }}">
-						<span class="nav-icon">
-							<i class="bi bi-people" aria-hidden="true"></i>
-						</span>
-						<span class="nav-text">Users</span>
-					</a>
-					{% endif %}
-					<a class="nav-link" href="{{ path('app_soon',{page:'Tickets'}) }}">
+						<a class="nav-link" href="{{ path('app_dashboard') }}">
+							<span class="nav-icon">
+								<i class="bi bi-speedometer2" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Dashboard</span>
+						</a>
+						<a class="nav-link" href="{{ path('app_user_index') }}">
+							<span class="nav-icon">
+								<i class="bi bi-people" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Users</span>
+						</a>
+					<a class="nav-link" href="{{ path('app_tickets_index') }}">
 						<span class="nav-icon">
 							<i class="bi bi-people" aria-hidden="true"></i>
 						</span>
 						<span class="nav-text">Tickets</span>
 					</a>
 					{% if is_granted('ROLE_ADMIN') %}
-					<a class="nav-link" href="{{ path('app_setting') }}">
-						<span class="nav-icon">
-							<i class="bi bi-gear" aria-hidden="true"></i>
-						</span>
-						<span class="nav-text">Settings</span>
-					</a>
-					<a class="nav-link active" href="{{ path('app_home')}}" aria-current="page">
-						<span class="nav-icon">
-							<i class="bi bi-file-earmark" aria-hidden="true"></i>
-						</span>
-						<span class="nav-text">Blank Page</span>
-					</a>
+						
+						<a class="nav-link" href="{{ path('app_type_ticket_index') }}">
+							<span class="nav-icon">
+								<i class="bi bi-people" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Type Tickets</span>
+						</a>
+						<a class="nav-link" href="{{ path('app_priorities_index') }}">
+							<span class="nav-icon">
+								<i class="bi bi-people" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Priorities</span>
+						</a>
+						<a class="nav-link" href="{{ path('app_departments_index') }}">
+							<span class="nav-icon">
+								<i class="bi bi-people" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Departments</span>
+						</a>
+						<a class="nav-link" href="{{ path('app_statuses_index') }}">
+							<span class="nav-icon">
+								<i class="bi bi-people" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Statuses</span>
+						</a>
+						<a class="nav-link" href="{{ path('app_setting') }}">
+							<span class="nav-icon">
+								<i class="bi bi-gear" aria-hidden="true"></i>
+							</span>
+							<span class="nav-text">Settings</span>
+						</a>
 					{% endif %}
 				</nav>
 
@@ -155,11 +172,11 @@
 					{% block body %}{% endblock %}
 				</main>
 
-					<footer class="admin-footer">
-						<div class="container-fluid px-3 px-lg-4">
-							<span>Copyright 2026 adminSupport.</span>
-						</div>
-					</footer>
+				<footer class="admin-footer">
+					<div class="container-fluid px-3 px-lg-4">
+						<span>Copyright 2026 adminSupport.</span>
+					</div>
+				</footer>
 				</div>
 			</div>
 

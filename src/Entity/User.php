@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\UserRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
@@ -36,6 +38,24 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     #[ORM\Column(length: 100)]
     private ?string $username = null;
+
+    /**
+     * @var Collection<int, Tickets>
+     */
+    #[ORM\OneToMany(targetEntity: Tickets::class, mappedBy: 'createdBy')]
+    private Collection $createdByTickets;
+
+    /**
+     * @var Collection<int, Tickets>
+     */
+    #[ORM\OneToMany(targetEntity: Tickets::class, mappedBy: 'assignedTo')]
+    private Collection $assignedToTickets;
+
+    public function __construct()
+    {
+        $this->createdByTickets = new ArrayCollection();
+        $this->assignedToTickets = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -120,6 +140,66 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     public function setUsername(string $username): static
     {
         $this->username = $username;
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Tickets>
+     */
+    public function getCreatedByTickets(): Collection
+    {
+        return $this->createdByTickets;
+    }
+
+    public function addCreatedByTicket(Tickets $createdByTicket): static
+    {
+        if (!$this->createdByTickets->contains($createdByTicket)) {
+            $this->createdByTickets->add($createdByTicket);
+            $createdByTicket->setCreatedBy($this);
+        }
+
+        return $this;
+    }
+
+    public function removeCreatedByTicket(Tickets $createdByTicket): static
+    {
+        if ($this->createdByTickets->removeElement($createdByTicket)) {
+            // set the owning side to null (unless already changed)
+            if ($createdByTicket->getCreatedBy() === $this) {
+                $createdByTicket->setCreatedBy(null);
+            }
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Tickets>
+     */
+    public function getAssignedToTickets(): Collection
+    {
+        return $this->assignedToTickets;
+    }
+
+    public function addAssignedToTicket(Tickets $assignedToTicket): static
+    {
+        if (!$this->assignedToTickets->contains($assignedToTicket)) {
+            $this->assignedToTickets->add($assignedToTicket);
+            $assignedToTicket->setAssignedTo($this);
+        }
+
+        return $this;
+    }
+
+    public function removeAssignedToTicket(Tickets $assignedToTicket): static
+    {
+        if ($this->assignedToTickets->removeElement($assignedToTicket)) {
+            // set the owning side to null (unless already changed)
+            if ($assignedToTicket->getAssignedTo() === $this) {
+                $assignedToTicket->setAssignedTo(null);
+            }
+        }
 
         return $this;
     }

@@ -44,9 +44,10 @@ security:
          - { path: ^/admin, roles: ROLE_ADMIN }
          - { path: ^/profile, roles: [ROLE_USER,ROLE_ADMIN,ROLE_SUPPORT] }
          - { path: ^/dashboard, roles: [ROLE_USER,ROLE_ADMIN] }
-         - { path: ^/user/*, roles: [ROLE_ADMIN] }
+         - { path: ^/user, roles: [ROLE_USER,ROLE_ADMIN] }
          - { path: ^/soon/*, roles: [ROLE_ADMIN,ROLE_DEV] }
          - { path: ^/setting, roles: [ROLE_ADMIN,ROLE_USER,ROLE_SUPPORT] }
+         - { path: ^/tickets, roles: [ROLE_ADMIN,ROLE_USER,ROLE_SUPPORT] }
 
 when@test:
     security:
